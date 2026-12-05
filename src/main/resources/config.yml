@@ -25,6 +25,10 @@ items:
 mobs:
   # Enable or disable mob stacking
   enabled: true
+  # Only stack mobs spawned via commands (e.g. /summon)
+  only-stack-command-spawns: true
+  # Allow stacking mobs spawned manually via spawn eggs or dispensers (disabled by default)
+  allow-manual-spawns: false
   # Radius in blocks to search for matching mobs to stack
   merge-radius: 5.0
   # Maximum mobs in a single stack (-1 = unlimited)

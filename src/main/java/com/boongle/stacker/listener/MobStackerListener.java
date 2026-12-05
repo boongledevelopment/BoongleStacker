@@ -41,6 +41,9 @@ public class MobStackerListener implements Listener {
         if (internalSpawn || !configManager.getConfig().getBoolean("mobs.enabled", true)) {
             return;
         }
+        if (!isSpawnReasonAllowed(event.getSpawnReason())) {
+            return;
+        }
         LivingEntity spawned = event.getEntity();
         Set<EntityType> blacklist = configManager.getBlacklistedEntityTypes();
         if (blacklist.contains(spawned.getType())) {
@@ -126,6 +129,25 @@ public class MobStackerListener implements Listener {
         } finally {
             internalSpawn = false;
         }
+    }
+
+    private boolean isSpawnReasonAllowed(CreatureSpawnEvent.SpawnReason reason) {
+        boolean onlyCommand = configManager.getConfig().getBoolean("mobs.only-stack-command-spawns", true);
+        if (!onlyCommand) {
+            return true;
+        }
+        if (reason == CreatureSpawnEvent.SpawnReason.COMMAND) {
+            return true;
+        }
+        boolean allowManual = configManager.getConfig().getBoolean("mobs.allow-manual-spawns", false);
+        if (allowManual) {
+            return reason == CreatureSpawnEvent.SpawnReason.SPAWNER_EGG
+                    || reason == CreatureSpawnEvent.SpawnReason.DISPENSE_EGG
+                    || reason == CreatureSpawnEvent.SpawnReason.BUILD_IRONGOLEM
+                    || reason == CreatureSpawnEvent.SpawnReason.BUILD_SNOWMAN
+                    || reason == CreatureSpawnEvent.SpawnReason.BUILD_WITHER;
+        }
+        return false;
     }
 
     private int getMobAmount(LivingEntity entity) {
