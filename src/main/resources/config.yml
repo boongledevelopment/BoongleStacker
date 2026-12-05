@@ -1,0 +1,51 @@
+# ============================================================
+# BoongleStacker Configuration
+# Supports legacy (&f, &l, etc.) and Hex (&#RRGGBB) color codes
+# ============================================================
+
+general:
+  # Automatically insert new config keys on startup/reload without losing existing values
+  auto-update-config: true
+
+items:
+  # Enable or disable item stacking on the ground
+  enabled: true
+  # Radius in blocks to search for matching dropped items to merge
+  merge-radius: 3.5
+  # Maximum items in a single ground stack (-1 = unlimited)
+  max-stack-size: 10000
+  # Hologram format shown directly above stacked items
+  # Placeholders: {amount}, {name}
+  hologram-format: "&#FACC15{amount}x &f{name}"
+  # Show hologram even when amount is 1
+  show-hologram-for-single: false
+  # Item materials that will never be stacked
+  blacklisted-materials: []
+
+mobs:
+  # Enable or disable mob stacking
+  enabled: true
+  # Radius in blocks to search for matching mobs to stack
+  merge-radius: 5.0
+  # Maximum mobs in a single stack (-1 = unlimited)
+  max-stack-size: 500
+  # Hologram format shown above stacked mobs
+  # Placeholders: {amount}, {name}
+  hologram-format: "&#FACC15{amount}x &f{name}"
+  # If true, stacked mobs have (baseHealth * stackSize) HP; if false, they keep the health of 1 mob
+  multiply-health: false
+  # If true, killing a stacked mob kills the entire stack at once; if false, kills 1 mob at a time
+  kill-entire-stack: true
+  # If true, loot & XP are multiplied by the stack size (when kill-entire-stack is true); if false, drops 1x loot
+  multiply-loot: true
+  # Prevent merging mobs that already have a custom name from another plugin/nametag
+  ignore-custom-named-mobs: true
+  # Entity types that will never be stacked
+  blacklisted-types:
+    - "ENDER_DRAGON"
+    - "WITHER"
+    - "WARDEN"
+    - "VILLAGER"
+    - "WANDERING_TRADER"
+    - "ARMOR_STAND"
+    - "IRON_GOLEM"

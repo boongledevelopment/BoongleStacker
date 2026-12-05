@@ -1,0 +1,22 @@
+# ============================================================
+# BoongleStacker Messages
+# Supports legacy (&f, &l, etc.) and Hex (&#RRGGBB) color codes
+# ============================================================
+
+prefix: "&#FACC15&lBoongleStacker &8» &r"
+
+no-permission: "{prefix}&cYou do not have permission to do that."
+
+admin:
+  reload-success: "{prefix}&fConfiguration and messages &#FACC15reloaded successfully&f!"
+  toggle-usage: "{prefix}&fUsage: &#FACC15/boonglestacker toggle <items|mobs>"
+  toggle-items: "{prefix}&fItem stacking is now {state}&f."
+  toggle-mobs: "{prefix}&fMob stacking is now {state}&f."
+  state-enabled: "&#22C55EEnabled"
+  state-disabled: "&cDisabled"
+  help:
+    - "&8&m----------------------------------------"
+    - "&#FACC15&lBoongleStacker &fAdmin Commands"
+    - "&#FACC15/boonglestacker reload &8- &fReload config & messages"
+    - "&#FACC15/boonglestacker toggle <items|mobs> &8- &fToggle item or mob stacking"
+    - "&8&m----------------------------------------"
